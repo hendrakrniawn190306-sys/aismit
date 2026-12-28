@@ -69,7 +69,7 @@ baca();addEventListener('hashchange',baca);
 async function api(jalur,isi){if(!kunci)throw new Error('Belum terkirim. Buka lagi link yang dibagikan di grup tim.');let r;
 try{r=await fetch(REPO+jalur,{method:isi?'POST':'GET',cache:'no-store',signal:AbortSignal.timeout(20000),headers:{Authorization:'Bearer '+kunci,Accept:'application/vnd.github+json'},...(isi?{body:JSON.stringify(isi)}:{})})}
 catch{throw new Error('Internet sedang bermasalah. Isian tetap tersimpan, silakan coba lagi.')}
-if(r.status===401||r.status===404)throw new Error('Link khusus ini sudah tidak berlaku. Minta link baru ke Nabil.');
+if(r.status===401||r.status===404)throw new Error('Link khusus ini sudah tidak berlaku. Minta link baru ke Hendra.');
 if(!r.ok)throw new Error('GitHub sedang menolak kiriman. Tunggu beberapa menit lalu coba lagi.');return r.json()}
 // Daftar tools disalin bangun.py dari halaman/index.html. Claude sengaja tidak ada di halaman tim.
 const cat=(p='')=>({k:'catatan',l:'Catatan',t:'area',p});
@@ -101,7 +101,7 @@ s._id??=Date.now().toString(36)+Array.from(crypto.getRandomValues(new Uint8Array
 try{const kirimkan={...d};if(d.kode)kirimkan.kode=rapi(d.kode);if(d.tanggal)kirimkan.tanggal=d.tanggal.split('-').reverse().join('-');
 const body=[['Id',s._id],['Untuk',a.id],...a.f.flat().map(f=>[JUDUL[f.k],kirimkan[f.k]])].map(([k,v])=>`### ${k}\n\n${(v||'_No response_').replace(/^###(?=\s)/gm,'####')}`).join('\n\n');
 const r=await api('/issues',{title:a.n+' dari '+d.nama,body});kirimanku=[{nomor:r.number,ke:a.id,ringkas:d.link||d.judul||[d.jenis,d.lokasi].filter(Boolean).join(', '),dibuat:r.created_at},...kirimanku].slice(0,10);simpan('kiriman',kirimanku);
-draf[a.id]={};simpan('draf',draf);if(buka===a.id){$('isi').replaceChildren(formulir(a));const k=document.querySelector('.kabar');k.textContent=`Terkirim. Nabil akan memeriksanya saat ${a.n} dibuka di laptop.`;k.scrollIntoView({block:'nearest'})}}
+draf[a.id]={};simpan('draf',draf);if(buka===a.id){$('isi').replaceChildren(formulir(a));const k=document.querySelector('.kabar');k.textContent=`Terkirim. Hendra akan memeriksanya saat ${a.n} dibuka di laptop.`;k.scrollIntoView({block:'nearest'})}}
 catch(e){kata(e.message,1)}sibuk=false;kirim.disabled=false};return form}
 function riwayat(){const kabar=el('div',{className:'kabar'}),ul=el('ul',{id:'riwayat'}),segar=el('button',{className:'tombol',textContent:'Segarkan'}),kotak=el('div',{},el('div',{className:'aksi'},segar),ul,kabar);kabar.style.marginTop='14px';
 const muat=async()=>{segar.disabled=true;kabar.className='kabar';kabar.textContent=kirimanku.length?'Memeriksa status…':'Belum ada kiriman dari perangkat ini.';let galat='';
