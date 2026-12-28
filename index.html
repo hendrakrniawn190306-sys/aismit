@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>AISMIT</title>
+
+<style>
+:root{color-scheme:light;--laut:#12343b;--tinta:#17292d;--krem:#fffaf2;--kartu:#fff;--koral:#f26b3a;--redup:#4a6066;--garis:#c9d3d1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--laut);color:var(--tinta);font:16px/1.5 Outfit,system-ui,sans-serif;overflow:hidden}
+#latar{position:fixed;inset:0;width:100%;height:100%}
+#meja{position:relative;height:100%;display:flex;flex-direction:column}
+#ikon{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,104px);grid-auto-rows:max-content;gap:18px 14px;padding:28px clamp(16px,4vw,48px);align-content:start}
+#ikon button{border:0;background:none;color:#fff;font:600 15px/1.25 Outfit,system-ui,sans-serif;cursor:pointer;padding:8px 4px;border-radius:14px;display:grid;justify-items:center;gap:8px;text-shadow:0 1px 4px #0b2329,0 0 10px #0b2329}
+#ikon button:hover{background:#ffffff26}
+.logo{width:68px;height:68px;border-radius:17px;object-fit:cover;box-shadow:0 5px 14px #0b232980;display:block;background:#fff}
+#bilah{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:76px;padding:6px clamp(16px,4vw,48px);background:var(--laut);color:#fff}
+#bilah b{display:block;font-size:20px;line-height:1.2}#bilah time{text-align:right;font-size:14px}
+#sambung{display:block;font-size:14px;line-height:1.25}
+#app-riwayat{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 24px 0 12px;border:0;border-radius:27px;background:var(--koral);color:#1d0d05;font:700 18px Outfit,system-ui,sans-serif;cursor:pointer}#app-riwayat:hover{background:#ff8052}#app-riwayat img{width:36px;height:36px;border-radius:18px}
+.jendela{position:absolute;inset:24px 16px 100px;margin:auto;max-width:560px;height:fit-content;max-height:calc(100% - 124px);display:flex;flex-direction:column;background:var(--krem);border-radius:18px;box-shadow:0 24px 70px #0b2329b0;overflow:hidden}
+.jendela[hidden]{display:none}
+.jendela header{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--garis)}
+.jendela header .logo{width:40px;height:40px;border-radius:10px;box-shadow:none}
+h1{font-size:21px;line-height:1.15;margin:0}header div{flex:1}header p{margin:2px 0 0;font-size:14px;color:var(--redup)}
+#tutup{width:44px;height:44px;border:0;border-radius:12px;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--tinta)}#tutup:hover{background:#17292d14}
+#isi{overflow:auto;padding:16px}
+form{display:grid;gap:14px}.dua{display:grid;align-items:end;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}label small{font-weight:400;font-size:14px;color:var(--redup)}
+input,select,textarea{width:100%;min-height:46px;font:400 16px/1.45 Outfit,system-ui,sans-serif;padding:10px 12px;border:1.5px solid #8fa3a3;border-radius:11px;background:#fff;color:var(--tinta)}
+textarea{min-height:104px;resize:vertical}
+.tombol{min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--laut);background:#fff;color:var(--laut);font:600 16px Outfit,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.tombol.utama{background:var(--koral);border-color:var(--koral);color:#1d0d05}.tombol:disabled{opacity:.55;cursor:default}
+.aksi{display:flex;flex-wrap:wrap;gap:10px}
+.kabar{border-radius:11px;padding:11px 13px;background:#d8ece4;font-size:15px;overflow-wrap:anywhere}.kabar.galat{background:#ffdccc}.kabar:empty{display:none}
+:focus-visible{outline:3px solid var(--koral);outline-offset:2px}#ikon :focus-visible,#bilah :focus-visible{outline-color:#fff}
+#riwayat{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}#riwayat li{display:grid;grid-template-columns:40px 1fr;gap:12px;background:#fff;border-radius:13px;padding:12px}
+#riwayat .logo{width:40px;height:40px;border-radius:10px;box-shadow:none}#riwayat p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}#riwayat small{font-size:14px;color:var(--redup)}
+#riwayat .tombol{min-height:44px;margin-top:8px;font-size:15px}
+@media(max-width:600px){#ikon{grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:14px 6px;padding-top:20px}#ikon button{font-size:14px}.logo{width:62px;height:62px}
+.jendela{inset:0;max-width:none;height:100%;max-height:none;border-radius:0}}
+</style></head><body>
+<svg id="latar" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="langit" x2="0" y2="1"><stop stop-color="#1d5660"/><stop offset=".55" stop-color="#e58a5b"/><stop offset=".72" stop-color="#ffc27a"/></linearGradient>
+<linearGradient id="air" x2="0" y2="1"><stop stop-color="#c9714c"/><stop offset=".25" stop-color="#2f6f76"/><stop offset="1" stop-color="#12343b"/></linearGradient></defs>
+<path fill="url(#langit)" d="M0 0h1200v800H0z"/><circle cx="640" cy="520" r="92" fill="#ffe3ad"/>
+<path fill="#a8654f" d="M0 545c90-40 150-18 220-52 80-38 130 28 220 20 60-5 90 30 150 32H0zM1200 545V480c-80-22-120 22-190 18-70-2-110 40-180 47z"/>
+<path fill="url(#air)" d="M0 545h1200v255H0z"/>
+<path fill="#ffe3ad" opacity=".75" d="M560 556h160l-10 6H570zM585 576h112l-8 5h-96zM540 600h180l-12 6H552zM600 628h90l-8 5h-74z"/>
+<g><path fill="#fff3dc" d="M596 330v196c-46 4-86 0-112-10 50-44 86-104 112-186zM610 300c70 70 96 140 98 222-34 8-68 8-98 4zM726 350c50 50 66 106 66 160-22 6-44 8-66 6z"/>
+<path fill="#e9b98b" d="M596 330v196l-24 2c14-60 22-120 24-198zM610 300c20 90 22 160 14 227l-14-1zM726 350c12 60 14 110 8 166h-8z"/>
+<path fill="#fff3dc" d="M478 512c-40-6-70-2-96 12 40-44 80-92 120-168-4 60-10 110-24 156z"/>
+<path stroke="#3b211b" stroke-width="7" stroke-linecap="round" d="M603 276v270M720 326v220M340 520l150 30"/>
+<path fill="#5a2a1e" d="M420 540c120 22 270 20 420-12-10 50-34 78-70 92H500c-36-16-60-44-80-80z"/><path fill="#fff3dc" d="M434 556c120 20 260 18 398-8l-4 11c-130 26-270 28-388 8z"/>
+<path fill="#0b2329" opacity=".35" d="M470 620h320l-40 16H520z"/></g>
+<path fill="none" stroke="#8fc0bd" stroke-width="3" opacity=".45" d="M60 640q30-12 60 0t60 0M900 610q30-12 60 0t60 0M240 710q36-14 72 0t72 0M800 720q36-14 72 0t72 0"/>
+</svg>
+<div id="meja"><main id="ikon" aria-label="Tools"></main>
+<section class="jendela" id="jendela" role="dialog" aria-labelledby="judul" hidden><header><img class="logo" id="logoJ" alt=""><div><h1 id="judul"></h1><p id="ket"></p></div><button id="tutup" aria-label="Tutup">×</button></header><div id="isi"></div></section>
+<footer id="bilah"><div><b>AISMIT</b><span id="sambung" role="status"></span></div><button id="app-riwayat">Kiriman</button><time id="jam"></time></footer></div>
+<script id="logo" type="application/json">{"kilsu": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJLaWxzdSI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMyNTYzZWIiLz48cmVjdCB4PSIxNiIgeT0iMTUiIHdpZHRoPSI4IiBoZWlnaHQ9IjM0IiByeD0iMiIgZmlsbD0iI2ZmZmZmZiIvPjxwYXRoIGQ9Ik0yOCAzMiBMNDggMTUgVjQ5IFoiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4K", "riwayat": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjZmZmYWYyIi8+PHBhdGggZD0iTTEwIDM0aDEzbDQgN2gxMGw0LTdoMTN2MThIMTB6IiBmaWxsPSIjZjI2YjNhIi8+PHBhdGggZD0iTTEwIDM0bDctMjBoMzBsNyAyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNDNiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="}</script>
+<script>// Halaman AISMIT untuk tim. Kunci dibawa link khusus (#k=...), tidak pernah ditulis di berkas ini.
+{const REPO='https://api.github.com/repos/hendrakrniawn190306-sys/kiriman-tim';
+const LOGO=JSON.parse(document.getElementById('logo').textContent),$=i=>document.getElementById(i);
+const el=(t,a={},...x)=>{const e=Object.assign(document.createElement(t),a);e.append(...x);return e};
+const simpan=(k,v)=>{try{localStorage.setItem('aismit-tim-'+k,JSON.stringify(v))}catch{}},ingat=k=>{try{return JSON.parse(localStorage.getItem('aismit-tim-'+k))}catch{return null}};
+let kunci=ingat('kunci')||'',buka=null,sibuk=false,draf=ingat('draf')||{},kirimanku=ingat('kiriman')||[];
+const baca=()=>{const m=/^#k=([A-Za-z0-9_]{20,300})$/.exec(location.hash);if(m){kunci=m[1];simpan('kunci',kunci);history.replaceState(null,'',location.pathname)}$('sambung').textContent=kunci?'Siap mengirim':'Buka lewat link khusus dari Nabil'};
+baca();addEventListener('hashchange',baca);
+async function api(jalur,isi){if(!kunci)throw new Error('Halaman ini perlu dibuka lewat link khusus dari Nabil.');let r;
+try{r=await fetch(REPO+jalur,{method:isi?'POST':'GET',cache:'no-store',signal:AbortSignal.timeout(20000),headers:{Authorization:'Bearer '+kunci,Accept:'application/vnd.github+json'},...(isi?{body:JSON.stringify(isi)}:{})})}
+catch{throw new Error('Internet sedang bermasalah. Isian tetap tersimpan, silakan coba lagi.')}
+if(r.status===401||r.status===404)throw new Error('Link khusus ini sudah tidak berlaku. Minta link baru ke Nabil.');
+if(!r.ok)throw new Error('GitHub sedang menolak kiriman. Tunggu beberapa menit lalu coba lagi.');return r.json()}
+const F=[{k:'nama',l:'Nama pengirim',w:1,p:'Nama Kakak'},{k:'link',l:'Link produk',t:'area',w:1,p:'https://vt.tokopedia.com/...',h:'Boleh beberapa link, satu per baris. Bila kodenya berbeda, tulis di depan link, misalnya 1B3 https://...'},[{k:'kode',l:'Kode video',p:'1B3 atau 1B3-1B4'},{k:'tanggal',l:'Tanggal posting',t:'date'}],{k:'catatan',l:'Catatan',t:'area',p:'Misalnya: 3 shot di depan cermin',h:'Jangan menulis kata sandi atau data akun.'}];
+$('ikon').append(...[['kilsu','Kilsu']].map(([id,n])=>{const b=el('button',{id:'app-'+id},el('img',{className:'logo',src:LOGO[id],alt:''}),el('span',{textContent:n}));b.onclick=()=>tampil(id);return b}));
+$('app-riwayat').prepend(el('img',{src:LOGO.riwayat,alt:''}));$('app-riwayat').onclick=()=>tampil('riwayat');
+const jam=()=>{$('jam').textContent=new Date().toLocaleString('id-ID',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};jam();setInterval(jam,15000);
+function tampil(id){buka=id;$('logoJ').src=LOGO[id];$('judul').textContent=id==='kilsu'?'Kilsu':'Kiriman';$('ket').textContent=id==='kilsu'?'Kirim link produk untuk dibuatkan bahan render':'Yang dikirim dari perangkat ini';
+$('isi').replaceChildren(id==='kilsu'?formulir():riwayat());$('jendela').hidden=false;$('isi').scrollTop=0;$('tutup').focus()}
+function tutup(){$('jendela').hidden=true;const l=buka;buka=null;if(l)$('app-'+l).focus()}
+$('tutup').onclick=tutup;addEventListener('keydown',e=>{if(e.key==='Escape'&&buka)tutup()});
+function kolom(f){if(Array.isArray(f))return el('div',{className:'dua'},...f.map(kolom));const id='kilsu-'+f.k,e=f.t==='area'?el('textarea',{id,maxLength:3000}):el('input',{id,type:f.t||'text',maxLength:60});
+if(f.p)e.placeholder=f.p;if(f.w)e.required=true;e.value=draf[f.k]||'';e.oninput=()=>{draf[f.k]=e.value;delete draf._id;simpan('draf',draf)};
+return el('label',{htmlFor:id},f.l+(f.w?'':' (opsional)'),e,...(f.h?[el('small',{textContent:f.h})]:[]))}
+const KODE=/^\d[AB]\d{1,2}(-\d[AB]\d{1,2})?$/i,rapi=s=>s.trim().replace(/\s*(-|dan|,)\s*/gi,'-');
+function periksa(d){if(!d.nama||!d.link)return'Nama dan link produk wajib diisi.';const baris=d.link.split('\n').map(s=>s.trim()).filter(Boolean);if(baris.length>20)return'Paling banyak 20 link sekali kirim.';
+for(const b of baris){const u=b.match(/https?:\/\/\S+/gi);if(u?.length!==1)return'Tulis tepat satu link per baris. Periksa: '+b.slice(0,80);const k=rapi(b.slice(0,b.indexOf(u[0])))||rapi(d.kode);if(k&&!KODE.test(k))return'Kode "'+k.slice(0,30)+'" tidak dikenali. Contoh: 1B3 atau 1B3-1B4.'}return''}
+function formulir(){const kabar=el('div',{className:'kabar'}),kirim=el('button',{className:'tombol utama',textContent:'Kirim'}),form=el('form',{noValidate:true},...F.map(kolom),kabar,el('div',{className:'aksi'},kirim));kabar.setAttribute('role','status');
+const kata=(t,g)=>{kabar.textContent=t;kabar.className='kabar'+(g?' galat':'')};
+form.onsubmit=async ev=>{ev.preventDefault();if(sibuk)return;const d={};for(const f of F.flat())d[f.k]=$('kilsu-'+f.k).value.trim();const g=periksa(d);if(g)return kata(g,1);
+// Id tetap sama saat dikirim ulang, jadi laptop tidak mencatatnya dua kali.
+draf._id??=Date.now().toString(36)+Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>b.toString(16).padStart(2,'0')).join('');simpan('draf',draf);sibuk=true;kirim.disabled=true;kata('Mengirim…');
+try{const body=[['Id',draf._id],['Nama pengirim',d.nama],['Link produk',d.link],['Kode video',rapi(d.kode)],['Tanggal posting',d.tanggal.split('-').reverse().join('-')],['Catatan',d.catatan]].map(([k,v])=>`### ${k}\n\n${v||'_No response_'}`).join('\n\n');
+const r=await api('/issues',{title:'Link produk dari '+d.nama,body});kirimanku=[{nomor:r.number,link:d.link,dibuat:r.created_at},...kirimanku].slice(0,10);simpan('kiriman',kirimanku);
+draf={nama:d.nama};simpan('draf',draf);for(const f of F.flat())if(f.k!=='nama'&&$('kilsu-'+f.k))$('kilsu-'+f.k).value='';kata('Terkirim. Nabil akan memeriksanya saat Kilsu dibuka di laptop.')}
+catch(e){kata(e.message,1)}sibuk=false;kirim.disabled=false};return form}
+function riwayat(){const kabar=el('div',{className:'kabar'}),ul=el('ul',{id:'riwayat'}),segar=el('button',{className:'tombol',textContent:'Segarkan'}),kotak=el('div',{},el('div',{className:'aksi'},segar),ul,kabar);kabar.style.marginTop='14px';
+const muat=async()=>{segar.disabled=true;kabar.className='kabar';kabar.textContent=kirimanku.length?'Memeriksa status…':'Belum ada kiriman dari perangkat ini.';let galat='';
+const li=await Promise.all(kirimanku.map(async k=>{let s='Status belum terbaca';try{const i=await api('/issues/'+k.nomor);s=i.state==='open'?'Menunggu laptop':i.state_reason==='completed'?'Sudah diterima laptop':'Belum masuk, silakan kirim ulang';if(i.state==='closed'&&i.state_reason!=='completed'){const c=await api('/issues/'+k.nomor+'/comments');if(c.length)s=c.at(-1).body}}catch(e){galat=e.message}
+return el('li',{},el('img',{className:'logo',src:LOGO.kilsu,alt:''}),el('div',{},el('b',{textContent:s}),el('br'),el('small',{textContent:new Date(k.dibuat).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}),el('p',{textContent:k.link})))}));
+ul.replaceChildren(...li);if(kirimanku.length)kabar.textContent=galat;if(galat)kabar.className='kabar galat';segar.disabled=false};segar.onclick=muat;muat();return kotak}
+}
+</script></body></html>
